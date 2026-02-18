@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Parser</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-brain"></i>
+                <span>ResumeAI</span>
+            </div>
+            <p class="subtitle">Next-Gen Resume Intelligence</p>
+        </header>
+
+        <main>
+            <div class="upload-section" id="upload-section">
+                <div class="glass-card upload-card" id="drop-zone">
+                    <div class="upload-content">
+                        <div class="icon-container">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3>Upload Resume</h3>
+                        <p>Drag & Drop PDF here or <span class="browse-btn">Browse</span></p>
+                        <input type="file" id="file-input" accept=".pdf" hidden>
+                    </div>
+                </div>
+                
+                <div class="processing-state hidden" id="processing-state">
+                    <div class="loader-container">
+                        <div class="scan-line"></div>
+                        <i class="fa-regular fa-file-pdf file-icon"></i>
+                    </div>
+                    <p class="status-text">Analyzing Document...</p>
+                    <p class="sub-status">Extracting Skills • Verifying History • Structuring Data</p>
+                </div>
+            </div>
+
+            <div class="results-section hidden" id="results-section">
+                <div class="glass-card profile-card">
+                    <div class="profile-header">
+                        <div class="avatar-placeholder">
+                            <span id="initials">JD</span>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="r-name">John Doe</h2>
+                            <p id="r-title" class="role">Software Engineer</p>
+                            <div class="contact-links">
+                                <a id="r-email" href="#" class="contact-pill"><i class="fa-solid fa-envelope"></i> <span>Email</span></a>
+                                <a id="r-phone" href="#" class="contact-pill"><i class="fa-solid fa-phone"></i> <span>Phone</span></a>
+                                <a id="r-linkedin" href="#" target="_blank" class="contact-pill"><i class="fa-brands fa-linkedin"></i> <span>LinkedIn</span></a>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button id="download-json" class="btn secondary"><i class="fa-solid fa-download"></i> JSON</button>
+                            <button id="new-upload" class="btn primary">Parse Another</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-layout">
+                    <div class="left-col">
+                        <div class="glass-card skills-card">
+                            <h3><i class="fa-solid fa-bolt"></i> Skills</h3>
+                            <div class="skills-container" id="r-skills">
+                                <!-- Skills injected here -->
+                            </div>
+                        </div>
+
+                        <div class="glass-card education-card">
+                            <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                            <div class="timeline" id="r-education">
+                                <!-- Education injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-col">
+                        <div class="glass-card summary-card">
+                            <h3><i class="fa-solid fa-user-pen"></i> Professional Summary</h3>
+                            <p id="r-summary">No summary available.</p>
+                        </div>
+
+                        <div class="glass-card experience-card">
+                            <h3><i class="fa-solid fa-briefcase"></i> Experience</h3>
+                            <div class="timeline" id="r-experience">
+                                <!-- Experience injected here -->
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card projects-card">
+                            <h3><i class="fa-solid fa-code-branch"></i> Projects</h3>
+                            <div class="projects-grid" id="r-projects">
+                                <!-- Projects injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="error-message" class="error-toast hidden">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="error-text">Something went wrong</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

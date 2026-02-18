@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: resume-parser-api
+    env: docker
+    plan: free
+    buildCommand: docker build -t resume-parser-api .
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
