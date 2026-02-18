@@ -50,4 +50,6 @@ app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+    print("\n\n\033[92m Access the Web UI at: http://localhost:8000 \033[0m\n\n")
+    # Using 127.0.0.1 instead of 0.0.0.0 ensures the link is clickable in most terminals
+    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
